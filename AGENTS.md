@@ -1,31 +1,31 @@
 # AGENTS.md
 
-## Overview
-- Laravel 10 monolith for the French-language **TDS TRAINING** site: public training catalog/registration plus an authenticated back office.
-- Stack: PHP `^8.2`, Laravel 10, Jetstream 2 + Fortify, Livewire 2, Sanctum. Frontend: Laravel Mix 6 + Tailwind 2 (JIT).
-- Public routes live in `routes/web.php` and are mostly named `root_*`. The back office is `/tableau-de-bord/*` (`app/Http/Controllers/Admin`, views in `resources/views/dashboard`). `/dashboard` is an unused Jetstream default; login redirects to `/verification-auth` via `RouteServiceProvider::HOME`.
+## Vue d'ensemble
+- Monolithe Laravel 10 pour le site francophone **TDS TRAINING** : catalogue/inscription aux formations côté public, plus un back-office authentifié.
+- Stack : PHP `^8.2`, Laravel 10, Jetstream 2 + Fortify, Livewire 2, Sanctum. Frontend : Laravel Mix 6 + Tailwind 2 (JIT).
+- Les routes publiques sont dans `routes/web.php` et sont majoritairement nommées `root_*`. Le back-office est sous `/tableau-de-bord/*` (`app/Http/Controllers/Admin`, vues dans `resources/views/dashboard`). `/dashboard` est une route Jetstream par défaut inutilisée ; après connexion, la redirection va vers `/verification-auth` via `RouteServiceProvider::HOME`.
 
-## Commands
-- Install PHP deps with `composer install`; install frontend deps with `npm install`.
-- Build assets with `npm run dev` (or `watch` / `prod`). Mix compiles `resources/js/app.js` and `resources/css/app.css` into `public/js` / `public/css`; don't hand-edit those build outputs or the vendored theme files under `public/`.
-- Run `php artisan migrate`, then `php artisan storage:link`. Image helpers in `app/Helpers.php` store on the `public` disk and views expect `/storage/...` URLs.
-- Serve locally with `php artisan serve`.
-- `app/Helpers.php` is globally autoloaded through `composer.json` `autoload.files`; run `composer dump-autoload` after changing helper functions.
-- Use `php artisan route:list` to inspect routes; names/paths are inconsistent (French paths, mixed `root_*` and resource names).
+## Commandes
+- Installer les dépendances PHP avec `composer install` ; les dépendances frontend avec `npm install`.
+- Compiler les assets avec `npm run dev` (ou `watch` / `prod`). Mix compile `resources/js/app.js` et `resources/css/app.css` vers `public/js` / `public/css` ; ne pas modifier ces fichiers générés ni les fichiers de thème/vendor sous `public/`.
+- Lancer `php artisan migrate`, puis `php artisan storage:link`. Les helpers d'images dans `app/Helpers.php` stockent sur le disque `public` et les vues attendent des URL `/storage/...`.
+- Lancer le serveur local avec `php artisan serve`.
+- `app/Helpers.php` est autoloadé globalement via `autoload.files` dans `composer.json` ; relancer `composer dump-autoload` après avoir modifié les helpers.
+- Utiliser `php artisan route:list` pour inspecter les routes ; les noms et chemins sont hétérogènes (chemins en français, mélange de `root_*` et de noms de ressources).
 
-## Environment and database
-- `.env` is gitignored but present locally; set working `DB_*` credentials before running Artisan or tests. `config/services.php` reads `RECAPTCHA_SITE_KEY` / `RECAPTCHA_SECRET_KEY`, which are missing from `.env.example`.
-- Migrations are the schema source of truth. `sql.sql` is a stale 12-table dump and `technodata_db_*.sql.zip` contains an unrelated schema (teams/achievements/biblies); importing either will mislead you.
-- All `DatabaseSeeder` calls are commented out, so `migrate --seed` creates no users, categories, or formations. `UsersTableSeeder` exists but is not invoked.
-- Back-office routes are protected by `auth` only. There is no role/admin middleware, even though `users.role` exists.
-- `TrackPageVisits` is global middleware and writes to `page_visits` only after analytics cookie consent. Daily commands `send:reminder-emails` and `analytics:clean` are scheduled in `app/Console/Kernel.php` and need a scheduler/cron in deployed environments.
+## Environnement et base de données
+- `.env` est ignoré par Git mais présent localement ; configurer des identifiants `DB_*` fonctionnels avant de lancer Artisan ou les tests. `config/services.php` lit `RECAPTCHA_SITE_KEY` / `RECAPTCHA_SECRET_KEY`, absents de `.env.example`.
+- Les migrations sont la source de vérité du schéma. `sql.sql` est un dump obsolète de 12 tables et `technodata_db_*.sql.zip` contient un schéma sans rapport (teams/achievements/biblies) ; importer l'un ou l'autre induit en erreur.
+- Tous les appels de `DatabaseSeeder` sont commentés : `migrate --seed` ne crée aucun utilisateur, catégorie ou formation. `UsersTableSeeder` existe mais n'est jamais appelé.
+- Les routes du back-office ne sont protégées que par `auth`. Il n'y a pas de middleware de rôle/admin, même si la colonne `users.role` existe.
+- `TrackPageVisits` est un middleware global qui écrit dans `page_visits` uniquement après consentement aux cookies analytics. Les commandes quotidiennes `send:reminder-emails` et `analytics:clean` sont planifiées dans `app/Console/Kernel.php` et nécessitent un scheduler/cron en production.
 
 ## Tests
-- Run all tests with `php artisan test` (or `vendor/bin/phpunit`). Run one file with `php artisan test tests/Feature/ExampleTest.php` and one test with `php artisan test --filter=ExampleTest`.
-- **Test DB warning:** `phpunit.xml` leaves the sqlite `DB_CONNECTION` / `DB_DATABASE` overrides commented out, and feature tests use `RefreshDatabase`. Running tests therefore migrates the MySQL database configured in `.env` from scratch. Configure a dedicated test DB, or uncomment/configure the sqlite overrides, before running the suite.
+- Lancer toute la suite avec `php artisan test` (ou `vendor/bin/phpunit`). Lancer un fichier avec `php artisan test tests/Feature/ExampleTest.php` et un seul test avec `php artisan test --filter=ExampleTest`.
+- **Attention à la base de test :** `phpunit.xml` laisse les surcharges sqlite `DB_CONNECTION` / `DB_DATABASE` commentées, et les tests Feature utilisent `RefreshDatabase`. Les tests migrent donc de zéro la base MySQL configurée dans `.env`. Configurer une base de test dédiée, ou activer/configurer sqlite, avant de lancer la suite.
 
 ## Conventions
-- Livewire 2 components belong in `app/Http/Livewire` (not `app/Livewire`), with Blade views in `resources/views/livewire`; render them as `<livewire:...>`.
-- Slugs are generated by `cviebrock/eloquent-sluggable` from `nom` on `Categorie` and `Formation`; do not set slugs manually.
-- Keep user-facing text, validation messages, and flash messages French; translations are in `resources/lang/fr`.
-- PHP uses the Laravel StyleCI preset (`.styleci.yml`) with 4-space indentation and LF (`.editorconfig`). There is no local lint/format script configured.
+- Les composants Livewire 2 vont dans `app/Http/Livewire` (pas `app/Livewire`), avec les vues Blade dans `resources/views/livewire` ; les appeler via `<livewire:...>`.
+- Les slugs sont générés par `cviebrock/eloquent-sluggable` depuis `nom` sur `Categorie` et `Formation` ; ne pas les renseigner à la main.
+- Garder les textes affichés, messages de validation et messages flash en français ; les traductions sont dans `resources/lang/fr`.
+- Le style PHP suit le preset Laravel de StyleCI (`.styleci.yml`) avec indentation de 4 espaces et LF (`.editorconfig`). Aucun script local de lint/format n'est configuré.
