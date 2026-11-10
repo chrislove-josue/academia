@@ -1,0 +1,248 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+    <!-- Pages principales -->
+    <url>
+        <loc>https://training.technodatasolutions.bj/</loc>
+        <lastmod>2024-09-01</lastmod>
+        <changefreq>monthly</changefreq>
+        <priority>1.0</priority>
+    </url>
+    <url>
+        <loc>https://training.technodatasolutions.bj/formations</loc>
+        <lastmod>2024-10-01</lastmod>
+        <changefreq>monthly</changefreq>
+        <priority>0.8</priority>
+    </url>
+    <url>
+        <loc>https://training.technodatasolutions.bj/actualite</loc>
+        <lastmod>2024-10-01</lastmod>
+        <changefreq>monthly</changefreq>
+        <priority>0.7</priority>
+    </url>
+    <url>
+        <loc>https://training.technodatasolutions.bj/tds</loc>
+        <lastmod>2024-10-01</lastmod>
+        <changefreq>monthly</changefreq>
+        <priority>0.6</priority>
+    </url>
+    <url>
+        <loc>https://training.technodatasolutions.bj/contact</loc>
+        <lastmod>2024-10-01</lastmod>
+        <changefreq>monthly</changefreq>
+        <priority>0.5</priority>
+    </url>
+    
+    <!-- Sessions ouvertes -->
+    <url>
+        <loc>https://training.technodatasolutions.bj/session-ouverte</loc>
+        <lastmod>2024-01-08</lastmod>
+        <changefreq>weekly</changefreq>
+        <priority>0.6</priority>
+    </url>
+    <url>
+        <loc>https://training.technodatasolutions.bj/session-ouverte/6/itil-4-foundation</loc>
+        <lastmod>2024-01-08</lastmod>
+        <changefreq>weekly</changefreq>
+        <priority>0.5</priority>
+    </url>
+    <url>
+        <loc>https://training.technodatasolutions.bj/session-ouverte/10/cobit-5-foundation</loc>
+        <lastmod>2024-01-08</lastmod>
+        <changefreq>weekly</changefreq>
+        <priority>0.5</priority>
+    </url>
+    <url>
+        <loc>https://training.technodatasolutions.bj/session-ouverte/11/comptia-cloud</loc>
+        <lastmod>2024-01-08</lastmod>
+        <changefreq>weekly</changefreq>
+        <priority>0.5</priority>
+    </url>
+    <url>
+        <loc>https://training.technodatasolutions.bj/session-ouverte/12/administration-oracle-19c-20c</loc>
+        <lastmod>2024-01-08</lastmod>
+        <changefreq>weekly</changefreq>
+        <priority>0.5</priority>
+    </url>
+    <url>
+        <loc>https://training.technodatasolutions.bj/session-ouverte/13/iso-27701-lead-implementer-lead-auditor</loc>
+        <lastmod>2024-01-08</lastmod>
+        <changefreq>weekly</changefreq>
+        <priority>0.5</priority>
+    </url>
+
+    <!-- Formations par catégorie -->
+    <url>
+        <loc>https://training.technodatasolutions.bj/formations/securite-defensive/ccna-200-301-implementing-administering-cisco-solutions-partie-1-2</loc>
+        <lastmod>2024-01-08</lastmod>
+        <changefreq>weekly</changefreq>
+        <priority>0.5</priority>
+    </url>
+    <url>
+        <loc>https://training.technodatasolutions.bj/formations/securite-defensive/ecsp-ec-council-certified-secure-programmer</loc>
+        <lastmod>2024-01-08</lastmod>
+        <changefreq>weekly</changefreq>
+        <priority>0.5</priority>
+    </url>
+    
+    <!-- Formation Offensive Security -->
+    <url>
+        <loc>https://training.technodatasolutions.bj/formations/offensive-security-pentest/cehv10-ethical-hacking-practical</loc>
+        <lastmod>2024-01-08</lastmod>
+        <changefreq>weekly</changefreq>
+        <priority>0.5</priority>
+    </url>
+    <url>
+        <loc>https://training.technodatasolutions.bj/formations/offensive-security-pentest/comptia-pentest</loc>
+        <lastmod>2024-01-08</lastmod>
+        <changefreq>weekly</changefreq>
+        <priority>0.5</priority>
+    </url>
+    
+    <!-- Formation Forensics -->
+    <url>
+        <loc>https://training.technodatasolutions.bj/formations/forensics-incident-handler/ecihv2-certified-incident-handler</loc>
+        <lastmod>2024-01-08</lastmod>
+        <changefreq>weekly</changefreq>
+        <priority>0.5</priority>
+    </url>
+    <url>
+        <loc>https://training.technodatasolutions.bj/formations/forensics-incident-handler/cysa-comptia-cyber-security-analyst</loc>
+        <lastmod>2024-01-08</lastmod>
+        <changefreq>weekly</changefreq>
+        <priority>0.5</priority>
+    </url>
+    
+    <!-- Formation Base de données -->
+    <url>
+        <loc>https://training.technodatasolutions.bj/formations/administration-de-base-de-donnees/administration-oracle-19c-20c</loc>
+        <lastmod>2024-01-08</lastmod>
+        <changefreq>weekly</changefreq>
+        <priority>0.5</priority>
+    </url>
+    <url>
+        <loc>https://training.technodatasolutions.bj/formations/administration-de-base-de-donnees/oracle-11g-administration-oca</loc>
+        <lastmod>2024-01-08</lastmod>
+        <changefreq>weekly</changefreq>
+        <priority>0.5</priority>
+    </url>
+    
+    <!-- Formation Gouvernance -->
+    <url>
+        <loc>https://training.technodatasolutions.bj/formations/gouvernance-et-architecteur-d-entreprise/cobit-5-foundation</loc>
+        <lastmod>2024-01-08</lastmod>
+        <changefreq>weekly</changefreq>
+        <priority>0.5</priority>
+    </url>
+    <url>
+        <loc>https://training.technodatasolutions.bj/formations/gouvernance-et-architecteur-d-entreprise/cobit-5-assessor</loc>
+        <lastmod>2024-01-08</lastmod>
+        <changefreq>weekly</changefreq>
+        <priority>0.5</priority>
+    </url>
+    <url>
+        <loc>https://training.technodatasolutions.bj/formations/gouvernance-et-architecteur-d-entreprise/cobit-5-implementer</loc>
+        <lastmod>2024-01-08</lastmod>
+        <changefreq>weekly</changefreq>
+        <priority>0.5</priority>
+    </url>
+    
+    <!-- Formation Gestion des services IT -->
+    <url>
+        <loc>https://training.technodatasolutions.bj/formations/gestion-des-services-it/itil-4-foundation</loc>
+        <lastmod>2024-01-08</lastmod>
+        <changefreq>weekly</changefreq>
+        <priority>0.5</priority>
+    </url>
+    <url>
+        <loc>https://training.technodatasolutions.bj/formations/gestion-des-services-it/itil-4-creer-dispenser-et-soutenir-une-formation-de-certification</loc>
+        <lastmod>2024-01-08</lastmod>
+        <changefreq>weekly</changefreq>
+        <priority>0.5</priority>
+    </url>
+    <url>
+        <loc>https://training.technodatasolutions.bj/formations/gestion-des-services-it/itil-strategic-leader</loc>
+        <lastmod>2024-01-08</lastmod>
+        <changefreq>weekly</changefreq>
+        <priority>0.5</priority>
+    </url>
+    
+    <!-- Formation Gestion de projet -->
+    <url>
+        <loc>https://training.technodatasolutions.bj/formations/gestion-de-projet-et-programme/prince-2-agile</loc>
+        <lastmod>2024-01-08</lastmod>
+        <changefreq>weekly</changefreq>
+        <priority>0.5</priority>
+    </url>
+    <url>
+        <loc>https://training.technodatasolutions.bj/formations/gestion-de-projet-et-programme/prince2-6e-edition-foundation-practitioner</loc>
+        <lastmod>2024-01-08</lastmod>
+        <changefreq>weekly</changefreq>
+        <priority>0.5</priority>
+    </url>
+    <url>
+        <loc>https://training.technodatasolutions.bj/formations/gestion-de-projet-et-programme/formation-scrum-master-certifiante</loc>
+        <lastmod>2024-01-08</lastmod>
+        <changefreq>weekly</changefreq>
+        <priority>0.5</priority>
+    </url>
+    
+    <!-- Formation Administration des services -->
+    <url>
+        <loc>https://training.technodatasolutions.bj/formations/administration-des-services/formation-lpi-202</loc>
+        <lastmod>2024-01-08</lastmod>
+        <changefreq>weekly</changefreq>
+        <priority>0.5</priority>
+    </url>
+    <url>
+        <loc>https://training.technodatasolutions.bj/formations/administration-des-services/formation-lpi-201</loc>
+        <lastmod>2024-01-08</lastmod>
+        <changefreq>weekly</changefreq>
+        <priority>0.5</priority>
+    </url>
+    <url>
+        <loc>https://training.technodatasolutions.bj/formations/administration-des-services/formation-lpic-1-acceleree</loc>
+        <lastmod>2024-01-08</lastmod>
+        <changefreq>weekly</changefreq>
+        <priority>0.5</priority>
+    </url>
+    
+    <!-- Formation Cloud Computing -->
+    <url>
+        <loc>https://training.technodatasolutions.bj/formations/cloud-computing/cloud-computing-foundation</loc>
+        <lastmod>2024-01-08</lastmod>
+        <changefreq>weekly</changefreq>
+        <priority>0.5</priority>
+    </url>
+    <url>
+        <loc>https://training.technodatasolutions.bj/formations/cloud-computing/comptia-cloud</loc>
+        <lastmod>2024-01-08</lastmod>
+        <changefreq>weekly</changefreq>
+        <priority>0.5</priority>
+    </url>
+    <url>
+        <loc>https://training.technodatasolutions.bj/formations/cloud-computing/ccsp-certified-cloud-security-professional</loc>
+        <lastmod>2024-01-08</lastmod>
+        <changefreq>weekly</changefreq>
+        <priority>0.5</priority>
+    </url>
+    
+    <!-- Formation Management de la continuité -->
+    <url>
+        <loc>https://training.technodatasolutions.bj/formations/management-de-la-continuite-des-activites/iso-22301-lead-implementer</loc>
+        <lastmod>2024-01-08</lastmod>
+        <changefreq>weekly</changefreq>
+        <priority>0.5</priority>
+    </url>
+    <url>
+        <loc>https://training.technodatasolutions.bj/formations/management-de-la-continuite-des-activites/iso-22301-lead-auditor</loc>
+        <lastmod>2024-01-08</lastmod>
+        <changefreq>weekly</changefreq>
+        <priority>0.5</priority>
+    </url>
+    <url>
+        <loc>https://training.technodatasolutions.bj/formations/management-de-la-continuite-des-activites/sap-erp-operations-gestion-des-achats</loc>
+        <lastmod>2024-01-08</lastmod>
+        <changefreq>weekly</changefreq>
+        <priority>0.5</priority>
+    </url>
+</urlset>
