@@ -7,6 +7,7 @@
 
 ## Commandes
 - Installer les dépendances PHP avec `composer install` ; les dépendances frontend avec `npm install`.
+- Le `composer.lock` a été ajusté pour PHP 8.5 (`cocur/slugify` 4.7.1, `nette/schema` 1.4.0, `nette/utils` 4.1.6). Ne pas lancer de `composer update` global : Laravel 10 est EOL et Composer 2.10 le bloque pour avis de sécurité ; mettre à jour uniquement les paquets ciblés avec `--with-dependencies --no-audit --no-blocking`.
 - Compiler les assets avec `npm run dev` (ou `watch` / `prod`). Mix compile `resources/js/app.js` et `resources/css/app.css` vers `public/js` / `public/css` ; ne pas modifier ces fichiers générés ni les fichiers de thème/vendor sous `public/`.
 - Lancer `php artisan migrate`, puis `php artisan storage:link`. Les helpers d'images dans `app/Helpers.php` stockent sur le disque `public` et les vues attendent des URL `/storage/...`.
 - Lancer le serveur local avec `php artisan serve`.
