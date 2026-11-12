@@ -9,22 +9,18 @@ use Illuminate\Support\Facades\Http;
 class reCaptcha implements ValidationRule
 {
     /**
-     * Run the validation rule.
-     *
-     * @param  \Closure(string): \Illuminate\Translation\PotentiallyTranslatedString  $fail
+     * Vérifie le jeton reCAPTCHA auprès de l'API Google.
      */
     public function validate(string $attribute, mixed $value, Closure $fail): void
     {
-        //
-    }
-    public function passes($attribute, $value, $fail) {
         $response = Http::asForm()->post('https://www.google.com/recaptcha/api/siteverify', [
             'secret' => config('services.recaptcha.secret_key'),
-            'response' => $value, 
+            'response' => $value,
+            'remoteip' => request()->ip(),
         ]);
-    
-        if ($value === 'true') {
-            $fail("The {$attribute} is invalid.");
+
+        if (!$response->successful() || !$response->json('success')) {
+            $fail('La vérification reCAPTCHA a échoué. Merci de réessayer.');
         }
     }
 }

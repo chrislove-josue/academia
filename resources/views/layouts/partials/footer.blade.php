@@ -139,6 +139,31 @@
         input:checked+.toggle-slider:before {
             transform: translateX(1.5rem);
         }
+
+        /* reCAPTCHA v2 visible dans la newsletter */
+        #footer .footer-top .footer-newsletter input[type="email"] {
+            width: 100%;
+            margin-bottom: 12px;
+        }
+
+        #footer .footer-top .footer-newsletter .g-recaptcha {
+            margin-bottom: 12px;
+            transform-origin: left top;
+        }
+
+        #footer .footer-top .footer-newsletter input[type="submit"] {
+            float: none;
+            margin-top: 0;
+            width: 100%;
+            padding: 10px 0;
+            border-radius: 4px;
+        }
+
+        @media (max-width: 380px) {
+            #footer .footer-top .footer-newsletter .g-recaptcha {
+                transform: scale(0.85);
+            }
+        }
     </style>
 </head>
 
@@ -272,18 +297,13 @@
                         <h4 class='mb-5'>Newsletter</h4>
                         <form id="newsletter" action="{{ route('root_create_newsletter') }}" method="POST">
                             @csrf
-                            <input type="email" name="newsletter"
+                            <input type="email" name="newsletter" placeholder="Votre adresse email"
                                 class="{{ $errors->has('newsletter') ? 'is-invalid' : '' }}">
-                            <input type="submit" class="g-recaptcha"
-                                data-sitekey="{{ config('services.recaptcha.site_key') }}" data-callback='onSubmit'
-                                data-action='submit' value="Je m'abonne">
+                            <div class="g-recaptcha" data-sitekey="{{ config('services.recaptcha.site_key') }}"></div>
                             {!! $errors->first('newsletter', '<p class="text-danger">:message</p>') !!}
+                            {!! $errors->first('g-recaptcha-response', '<p class="text-danger">:message</p>') !!}
+                            <input type="submit" value="Je m'abonne">
                         </form>
-                        <script>
-                            function onSubmit(token) {
-                                document.getElementById("newsletter").submit();
-                            }
-                        </script>
                     </div>
                 </div>
             </div>
