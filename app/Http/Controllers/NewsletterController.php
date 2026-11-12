@@ -4,7 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Models\Newsletter;
 use Illuminate\Http\Request;
-use App\Rules\reCaptcha;
+
 class NewsletterController extends Controller
 {
     public function index()
@@ -18,8 +18,7 @@ class NewsletterController extends Controller
     public function create(Request $request)
     {
         $request->validate([
-            'newsletter' => 'required|unique:newsletters,email,except,id',
-            'g-recaptcha-response' => ['required', new reCaptcha()],
+            'newsletter' => 'required|unique:newsletters,email',
         ]);
 
         Newsletter::create([

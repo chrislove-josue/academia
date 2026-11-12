@@ -68,8 +68,6 @@
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/remixicon/fonts/remixicon.css">
     <link href="{{ asset('img/Fichier16.png') }}" rel="apple-touch-icon">
 
-    <!-- reCaptcha -->
-    <script src="https://www.google.com/recaptcha/api.js" defer></script>
     <!-- Favicons -->
     <link href="{{ asset('img/Fichier16.png') }}" rel="icon">
     <link href="{{ asset('img/Fichier16.png') }}" rel="apple-touch-icon">
