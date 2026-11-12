@@ -139,6 +139,40 @@
         input:checked+.toggle-slider:before {
             transform: translateX(1.5rem);
         }
+
+        /* Alignement du champ email et du bouton de la newsletter */
+        #footer .footer-top .footer-newsletter .newsletter-fields {
+            display: flex;
+            align-items: stretch;
+            width: 100%;
+        }
+
+        #footer .footer-top .footer-newsletter .newsletter-fields input[type="email"] {
+            flex: 1 1 auto;
+            width: auto;
+            min-width: 0;
+            border: 0;
+            padding: 8px 10px;
+        }
+
+        #footer .footer-top .footer-newsletter .newsletter-fields input[type="submit"] {
+            flex: 0 0 auto;
+            float: none;
+            margin-top: 0;
+            width: auto;
+            padding: 8px 14px;
+        }
+
+        @media (max-width: 360px) {
+            #footer .footer-top .footer-newsletter .newsletter-fields {
+                flex-wrap: wrap;
+            }
+
+            #footer .footer-top .footer-newsletter .newsletter-fields input[type="submit"] {
+                width: 100%;
+                margin-top: 6px;
+            }
+        }
     </style>
 </head>
 
@@ -272,9 +306,11 @@
                         <h4 class='mb-5'>Newsletter</h4>
                         <form id="newsletter" action="{{ route('root_create_newsletter') }}" method="POST">
                             @csrf
-                            <input type="email" name="newsletter"
-                                class="{{ $errors->has('newsletter') ? 'is-invalid' : '' }}">
-                            <input type="submit" value="Je m'abonne">
+                            <div class="newsletter-fields">
+                                <input type="email" name="newsletter"
+                                    class="{{ $errors->has('newsletter') ? 'is-invalid' : '' }}">
+                                <input type="submit" value="Je m'abonne">
+                            </div>
                             {!! $errors->first('newsletter', '<p class="text-danger">:message</p>') !!}
                         </form>
                     </div>
